@@ -12,7 +12,7 @@
             min-width: 900px;
         }
         .container {
-            max-width: 1200px;
+            max-width: 1440px;
             margin: 0 auto;
             background: #fff;
             border-radius: 12px;
@@ -31,8 +31,9 @@
             display: flex; align-items: center; justify-content: space-between;
         }
         table { width: 100%; border-collapse: collapse; font-size: 14px; }
-        th { background: #4472c4; color: #fff; padding: 10px 8px; text-align: center; font-weight: 500; border: 1px solid #4472c4; }
+        th { background: #4472c4; color: #fff; padding: 10px 8px; text-align: center; font-weight: 500; border: 1px solid #4472c4; white-space: nowrap; }
         td { padding: 8px 6px; border: 1px solid #d9d9d9; text-align: center; }
+        td:nth-child(-n+3) { white-space: nowrap; }
         tr:nth-child(even) { background: #f8f9fa; }
         tr:hover { background: #eef2ff; }
         input[type="number"] {
@@ -94,12 +95,22 @@
             border: none;
             cursor: pointer;
             transition: all 0.2s;
+            white-space: nowrap;
         }
         .btn-row-save:hover { background: #218838; }
         .btn-row-save:disabled { background: #ccc; cursor: not-allowed; }
         .row-status { font-size: 12px; color: #28a745; margin-left: 6px; white-space: nowrap; }
         .footer-note { text-align: center; color: #999; font-size: 12px; margin-top: 20px; }
         .col-rate { display: inline-block; min-width: 62px; font-weight: 600; color: #1a1a2e; }
+        .col-absence { display: inline-block; min-width: 62px; font-weight: 600; color: #1a1a2e; }
+        .th-note { display: block; margin-top: 2px; font-size: 11px; font-weight: 400; opacity: 0.85; }
+        input[type="text"] {
+            width: 100%; border: none; background: transparent; text-align: center;
+            font-size: 14px; padding: 4px; outline: none; color: #333;
+        }
+        input[type="text"]:focus { background: #e8f0fe; border-radius: 4px; }
+        input:disabled { color: #bbb; cursor: not-allowed; }
+        input.col-absence-reason { min-width: 110px; }
         @media screen and (max-width: 768px) {
             body { min-width: auto; padding: 10px; }
             .container { padding: 15px; overflow-x: auto; }
@@ -134,30 +145,30 @@
                 <thead>
                     <tr>
                         <th>运力</th><th>商圈</th><th>队长</th><th>在队人员</th><th>排班人数</th>
-                        <th>出勤人数</th><th>优质已达成</th><th>优质预估达成</th><th>明日排班</th><th>明日排班率</th><th>操作</th>
+                        <th>出勤人数</th><th>未出勤人数<span class="th-note">当天不跑单</span></th><th>未出勤原因<span class="th-note">姓名+原因</span></th><th>优质预估达成</th><th>有效排班达成<span class="th-note">不炸班次人数</span></th><th>明日排班</th><th>明日排班率</th><th>操作</th>
                     </tr>
                 </thead>
                 <tbody id="detailBody">
-                    <tr data-group="蜂跑" data-captain="何芳" data-district="嘉陵"><td>蜂跑</td><td>嘉陵</td><td>何芳</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><input type="number" class="col-quality-done"></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
-                    <tr data-group="蜂跑" data-captain="李沅江" data-district="1227"><td>蜂跑</td><td>1227</td><td>李沅江</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><input type="number" class="col-quality-done"></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
-                    <tr data-group="蜂跑" data-captain="马成" data-district="金鱼岭"><td>蜂跑</td><td>金鱼岭</td><td>马成</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><input type="number" class="col-quality-done"></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
-                    <tr data-group="蜂跑" data-captain="吴亮" data-district="华凤"><td>蜂跑</td><td>华凤</td><td>吴亮</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><input type="number" class="col-quality-done"></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
-                    <tr data-group="蜂跑" data-captain="杨成" data-district="高坪"><td>蜂跑</td><td>高坪</td><td>杨成</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><input type="number" class="col-quality-done"></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
-                    <tr data-group="蜂跑" data-captain="龙辉宇" data-district="高坪"><td>蜂跑</td><td>高坪</td><td>龙辉宇</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><input type="number" class="col-quality-done"></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
-                    <tr data-group="蜂跑" data-captain="王露" data-district="嘉陵"><td>蜂跑</td><td>嘉陵</td><td>王露</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><input type="number" class="col-quality-done"></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
-                    <tr data-group="蜂跑" data-captain="金波" data-district="金鱼岭"><td>蜂跑</td><td>金鱼岭</td><td>金波</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><input type="number" class="col-quality-done"></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
-                    <tr data-group="蜂跑" data-captain="邓川东" data-district="1227"><td>蜂跑</td><td>1227</td><td>邓川东</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><input type="number" class="col-quality-done"></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
-                    <tr data-group="优选" data-captain="冯超" data-district="高坪"><td>优选</td><td>高坪</td><td>冯超</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><input type="number" class="col-quality-done"></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
-                    <tr data-group="优选" data-captain="康东" data-district="金鱼岭"><td>优选</td><td>金鱼岭</td><td>康东</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><input type="number" class="col-quality-done"></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
-                    <tr data-group="优选" data-captain="任劝" data-district="嘉陵"><td>优选</td><td>嘉陵</td><td>任劝</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><input type="number" class="col-quality-done"></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
-                    <tr data-group="优选" data-captain="唐菓" data-district="1227"><td>优选</td><td>1227</td><td>唐菓</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><input type="number" class="col-quality-done"></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
-                    <tr data-group="优选" data-captain="王建" data-district="1227"><td>优选</td><td>1227</td><td>王建</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><input type="number" class="col-quality-done"></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
-                    <tr data-group="优选" data-captain="雍奎" data-district="1227"><td>优选</td><td>1227</td><td>雍奎</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><input type="number" class="col-quality-done"></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
-                    <tr data-group="优选" data-captain="袁毅国" data-district="高坪"><td>优选</td><td>高坪</td><td>袁毅国</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><input type="number" class="col-quality-done"></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
-                    <tr data-group="优远" data-captain="唐亮" data-district="华凤"><td>优远</td><td>华凤</td><td>唐亮</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><input type="number" class="col-quality-done"></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
-                    <tr data-group="优远" data-captain="唐亮" data-district="1227"><td>优远</td><td>1227</td><td>唐亮</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><input type="number" class="col-quality-done"></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
-                    <tr data-group="优远" data-captain="唐亮" data-district="高坪"><td>优远</td><td>高坪</td><td>唐亮</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><input type="number" class="col-quality-done"></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
-                    <tr data-group="优远" data-captain="唐亮" data-district="金鱼岭"><td>优远</td><td>金鱼岭</td><td>唐亮</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><input type="number" class="col-quality-done"></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
+                    <tr data-group="蜂跑" data-captain="何芳" data-district="嘉陵"><td>蜂跑</td><td>嘉陵</td><td>何芳</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><span class="col-absence">0</span></td><td><input type="text" class="col-absence-reason" disabled></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-effective-schedule"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
+                    <tr data-group="蜂跑" data-captain="李沅江" data-district="1227"><td>蜂跑</td><td>1227</td><td>李沅江</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><span class="col-absence">0</span></td><td><input type="text" class="col-absence-reason" disabled></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-effective-schedule"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
+                    <tr data-group="蜂跑" data-captain="马成" data-district="金鱼岭"><td>蜂跑</td><td>金鱼岭</td><td>马成</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><span class="col-absence">0</span></td><td><input type="text" class="col-absence-reason" disabled></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-effective-schedule"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
+                    <tr data-group="蜂跑" data-captain="吴亮" data-district="华凤"><td>蜂跑</td><td>华凤</td><td>吴亮</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><span class="col-absence">0</span></td><td><input type="text" class="col-absence-reason" disabled></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-effective-schedule"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
+                    <tr data-group="蜂跑" data-captain="杨成" data-district="高坪"><td>蜂跑</td><td>高坪</td><td>杨成</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><span class="col-absence">0</span></td><td><input type="text" class="col-absence-reason" disabled></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-effective-schedule"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
+                    <tr data-group="蜂跑" data-captain="龙辉宇" data-district="高坪"><td>蜂跑</td><td>高坪</td><td>龙辉宇</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><span class="col-absence">0</span></td><td><input type="text" class="col-absence-reason" disabled></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-effective-schedule"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
+                    <tr data-group="蜂跑" data-captain="王露" data-district="嘉陵"><td>蜂跑</td><td>嘉陵</td><td>王露</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><span class="col-absence">0</span></td><td><input type="text" class="col-absence-reason" disabled></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-effective-schedule"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
+                    <tr data-group="蜂跑" data-captain="金波" data-district="金鱼岭"><td>蜂跑</td><td>金鱼岭</td><td>金波</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><span class="col-absence">0</span></td><td><input type="text" class="col-absence-reason" disabled></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-effective-schedule"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
+                    <tr data-group="蜂跑" data-captain="邓川东" data-district="1227"><td>蜂跑</td><td>1227</td><td>邓川东</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><span class="col-absence">0</span></td><td><input type="text" class="col-absence-reason" disabled></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-effective-schedule"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
+                    <tr data-group="优选" data-captain="冯超" data-district="高坪"><td>优选</td><td>高坪</td><td>冯超</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><span class="col-absence">0</span></td><td><input type="text" class="col-absence-reason" disabled></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-effective-schedule"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
+                    <tr data-group="优选" data-captain="康东" data-district="金鱼岭"><td>优选</td><td>金鱼岭</td><td>康东</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><span class="col-absence">0</span></td><td><input type="text" class="col-absence-reason" disabled></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-effective-schedule"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
+                    <tr data-group="优选" data-captain="任劝" data-district="嘉陵"><td>优选</td><td>嘉陵</td><td>任劝</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><span class="col-absence">0</span></td><td><input type="text" class="col-absence-reason" disabled></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-effective-schedule"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
+                    <tr data-group="优选" data-captain="唐菓" data-district="1227"><td>优选</td><td>1227</td><td>唐菓</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><span class="col-absence">0</span></td><td><input type="text" class="col-absence-reason" disabled></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-effective-schedule"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
+                    <tr data-group="优选" data-captain="王建" data-district="1227"><td>优选</td><td>1227</td><td>王建</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><span class="col-absence">0</span></td><td><input type="text" class="col-absence-reason" disabled></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-effective-schedule"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
+                    <tr data-group="优选" data-captain="雍奎" data-district="1227"><td>优选</td><td>1227</td><td>雍奎</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><span class="col-absence">0</span></td><td><input type="text" class="col-absence-reason" disabled></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-effective-schedule"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
+                    <tr data-group="优选" data-captain="袁毅国" data-district="高坪"><td>优选</td><td>高坪</td><td>袁毅国</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><span class="col-absence">0</span></td><td><input type="text" class="col-absence-reason" disabled></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-effective-schedule"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
+                    <tr data-group="优远" data-captain="唐亮" data-district="华凤"><td>优远</td><td>华凤</td><td>唐亮</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><span class="col-absence">0</span></td><td><input type="text" class="col-absence-reason" disabled></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-effective-schedule"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
+                    <tr data-group="优远" data-captain="唐亮" data-district="1227"><td>优远</td><td>1227</td><td>唐亮</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><span class="col-absence">0</span></td><td><input type="text" class="col-absence-reason" disabled></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-effective-schedule"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
+                    <tr data-group="优远" data-captain="唐亮" data-district="高坪"><td>优远</td><td>高坪</td><td>唐亮</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><span class="col-absence">0</span></td><td><input type="text" class="col-absence-reason" disabled></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-effective-schedule"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
+                    <tr data-group="优远" data-captain="唐亮" data-district="金鱼岭"><td>优远</td><td>金鱼岭</td><td>唐亮</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><span class="col-absence">0</span></td><td><input type="text" class="col-absence-reason" disabled></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-effective-schedule"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
                 </tbody>
             </table>
         </div>
@@ -169,14 +180,14 @@
                 <thead>
                     <tr>
                         <th>运力线</th><th>在队人员</th><th>排班人数</th><th>出勤人数</th>
-                        <th>优质已达成</th><th>优质预估达成</th><th>明日排班</th><th>明日排班率</th>
+                        <th>未出勤人数<span class="th-note">当天不跑单</span></th><th>优质预估达成</th><th>有效排班达成<span class="th-note">不炸班次人数</span></th><th>明日排班</th><th>明日排班率</th>
                     </tr>
                 </thead>
                 <tbody id="summaryBody">
-                    <tr class="summary-row" data-group="蜂跑"><td>蜂跑</td><td class="sum-in-team">0</td><td class="sum-schedule">0</td><td class="sum-attendance">0</td><td class="sum-quality-done">0</td><td class="sum-quality-forecast">0</td><td class="sum-tomorrow">0</td><td class="sum-rate">-</td></tr>
-                    <tr class="summary-row" data-group="优选"><td>优选</td><td class="sum-in-team">0</td><td class="sum-schedule">0</td><td class="sum-attendance">0</td><td class="sum-quality-done">0</td><td class="sum-quality-forecast">0</td><td class="sum-tomorrow">0</td><td class="sum-rate">-</td></tr>
-                    <tr class="summary-row" data-group="优远"><td>优远</td><td class="sum-in-team">0</td><td class="sum-schedule">0</td><td class="sum-attendance">0</td><td class="sum-quality-done">0</td><td class="sum-quality-forecast">0</td><td class="sum-tomorrow">0</td><td class="sum-rate">-</td></tr>
-                    <tr class="total-row"><td>合计</td><td class="total-in-team">0</td><td class="total-schedule">0</td><td class="total-attendance">0</td><td class="total-quality-done">0</td><td class="total-quality-forecast">0</td><td class="total-tomorrow">0</td><td class="total-rate">-</td></tr>
+                    <tr class="summary-row" data-group="蜂跑"><td>蜂跑</td><td class="sum-in-team">0</td><td class="sum-schedule">0</td><td class="sum-attendance">0</td><td class="sum-absence">0</td><td class="sum-quality-forecast">0</td><td class="sum-effective">0</td><td class="sum-tomorrow">0</td><td class="sum-rate">-</td></tr>
+                    <tr class="summary-row" data-group="优选"><td>优选</td><td class="sum-in-team">0</td><td class="sum-schedule">0</td><td class="sum-attendance">0</td><td class="sum-absence">0</td><td class="sum-quality-forecast">0</td><td class="sum-effective">0</td><td class="sum-tomorrow">0</td><td class="sum-rate">-</td></tr>
+                    <tr class="summary-row" data-group="优远"><td>优远</td><td class="sum-in-team">0</td><td class="sum-schedule">0</td><td class="sum-attendance">0</td><td class="sum-absence">0</td><td class="sum-quality-forecast">0</td><td class="sum-effective">0</td><td class="sum-tomorrow">0</td><td class="sum-rate">-</td></tr>
+                    <tr class="total-row"><td>合计</td><td class="total-in-team">0</td><td class="total-schedule">0</td><td class="total-attendance">0</td><td class="total-absence">0</td><td class="total-quality-forecast">0</td><td class="total-effective">0</td><td class="total-tomorrow">0</td><td class="total-rate">-</td></tr>
                 </tbody>
             </table>
         </div>
@@ -241,6 +252,21 @@
             });
         }
 
+        // 逐行计算「未出勤人数」= 排班人数 − 出勤人数，并控制「未出勤原因」是否可填
+        function calculateAbsence() {
+            document.querySelectorAll('#detailTable tbody tr[data-group]').forEach(row => {
+                const cell = row.querySelector('.col-absence');
+                const reason = row.querySelector('.col-absence-reason');
+                if (!cell) return;
+                const absence = Math.max(0, getVal(row.querySelector('.col-schedule')) - getVal(row.querySelector('.col-attendance')));
+                cell.textContent = absence;
+                if (reason) {
+                    reason.disabled = absence <= 0;
+                    if (absence <= 0) reason.value = '';
+                }
+            });
+        }
+
         function updateStatus(status, text) {
             const dot = document.getElementById('statusDot');
             const txt = document.getElementById('statusText');
@@ -258,13 +284,14 @@
         // 计算汇总
         function calculateSummary() {
             groups.forEach(group => {
-                let sums = { 'in-team':0, 'schedule':0, 'attendance':0, 'quality-done':0, 'quality-forecast':0, 'tomorrow':0 };
+                let sums = { 'in-team':0, 'schedule':0, 'attendance':0, 'absence':0, 'quality-forecast':0, 'effective':0, 'tomorrow':0 };
                 document.querySelectorAll(`#detailTable tbody tr[data-group="${group}"]`).forEach(row => {
                     sums['in-team'] += getVal(row.querySelector('.col-in-team'));
                     sums['schedule'] += getVal(row.querySelector('.col-schedule'));
                     sums['attendance'] += getVal(row.querySelector('.col-attendance'));
-                    sums['quality-done'] += getVal(row.querySelector('.col-quality-done'));
+                    sums['absence'] += parseInt(row.querySelector('.col-absence').textContent) || 0;
                     sums['quality-forecast'] += getVal(row.querySelector('.col-quality-forecast'));
+                    sums['effective'] += getVal(row.querySelector('.col-effective-schedule'));
                     sums['tomorrow'] += getVal(row.querySelector('.col-tomorrow'));
                 });
                 const sumRow = document.querySelector(`#summaryTable tbody tr[data-group="${group}"]`);
@@ -272,27 +299,30 @@
                     sumRow.querySelector('.sum-in-team').textContent = sums['in-team'];
                     sumRow.querySelector('.sum-schedule').textContent = sums['schedule'];
                     sumRow.querySelector('.sum-attendance').textContent = sums['attendance'];
-                    sumRow.querySelector('.sum-quality-done').textContent = sums['quality-done'];
+                    sumRow.querySelector('.sum-absence').textContent = sums['absence'];
                     sumRow.querySelector('.sum-quality-forecast').textContent = sums['quality-forecast'];
+                    sumRow.querySelector('.sum-effective').textContent = sums['effective'];
                     sumRow.querySelector('.sum-tomorrow').textContent = sums['tomorrow'];
                     sumRow.querySelector('.sum-rate').textContent = formatRate(sums['tomorrow'], sums['in-team']);
                 }
             });
-            let total = { 'in-team':0, 'schedule':0, 'attendance':0, 'quality-done':0, 'quality-forecast':0, 'tomorrow':0 };
+            let total = { 'in-team':0, 'schedule':0, 'attendance':0, 'absence':0, 'quality-forecast':0, 'effective':0, 'tomorrow':0 };
             document.querySelectorAll('#summaryTable tbody tr.summary-row').forEach(row => {
                 total['in-team'] += parseInt(row.querySelector('.sum-in-team').textContent) || 0;
                 total['schedule'] += parseInt(row.querySelector('.sum-schedule').textContent) || 0;
                 total['attendance'] += parseInt(row.querySelector('.sum-attendance').textContent) || 0;
-                total['quality-done'] += parseInt(row.querySelector('.sum-quality-done').textContent) || 0;
+                total['absence'] += parseInt(row.querySelector('.sum-absence').textContent) || 0;
                 total['quality-forecast'] += parseInt(row.querySelector('.sum-quality-forecast').textContent) || 0;
+                total['effective'] += parseInt(row.querySelector('.sum-effective').textContent) || 0;
                 total['tomorrow'] += parseInt(row.querySelector('.sum-tomorrow').textContent) || 0;
             });
             const totalRow = document.querySelector('#summaryTable tbody tr.total-row');
             totalRow.querySelector('.total-in-team').textContent = total['in-team'];
             totalRow.querySelector('.total-schedule').textContent = total['schedule'];
             totalRow.querySelector('.total-attendance').textContent = total['attendance'];
-            totalRow.querySelector('.total-quality-done').textContent = total['quality-done'];
+            totalRow.querySelector('.total-absence').textContent = total['absence'];
             totalRow.querySelector('.total-quality-forecast').textContent = total['quality-forecast'];
+            totalRow.querySelector('.total-effective').textContent = total['effective'];
             totalRow.querySelector('.total-tomorrow').textContent = total['tomorrow'];
             totalRow.querySelector('.total-rate').textContent = formatRate(total['tomorrow'], total['in-team']);
         }
@@ -309,8 +339,9 @@
                     inTeam: row.querySelector('.col-in-team').value || '',
                     schedule: row.querySelector('.col-schedule').value || '',
                     attendance: row.querySelector('.col-attendance').value || '',
-                    qualityDone: row.querySelector('.col-quality-done').value || '',
+                    absenceReason: row.querySelector('.col-absence-reason').value || '',
                     qualityForecast: row.querySelector('.col-quality-forecast').value || '',
+                    effectiveSchedule: row.querySelector('.col-effective-schedule').value || '',
                     tomorrow: row.querySelector('.col-tomorrow').value || ''
                 };
             });
@@ -326,11 +357,13 @@
                     row.querySelector('.col-in-team').value = item.inTeam || '';
                     row.querySelector('.col-schedule').value = item.schedule || '';
                     row.querySelector('.col-attendance').value = item.attendance || '';
-                    row.querySelector('.col-quality-done').value = item.qualityDone || '';
+                    row.querySelector('.col-absence-reason').value = item.absenceReason || '';
                     row.querySelector('.col-quality-forecast').value = item.qualityForecast || '';
+                    row.querySelector('.col-effective-schedule').value = item.effectiveSchedule || '';
                     row.querySelector('.col-tomorrow').value = item.tomorrow || '';
                 });
             });
+            calculateAbsence();
             calculateRates();
             calculateSummary();
         }
@@ -373,8 +406,9 @@
                 inTeam: row.querySelector('.col-in-team').value || '',
                 schedule: row.querySelector('.col-schedule').value || '',
                 attendance: row.querySelector('.col-attendance').value || '',
-                qualityDone: row.querySelector('.col-quality-done').value || '',
+                absenceReason: row.querySelector('.col-absence-reason').value || '',
                 qualityForecast: row.querySelector('.col-quality-forecast').value || '',
+                effectiveSchedule: row.querySelector('.col-effective-schedule').value || '',
                 tomorrow: row.querySelector('.col-tomorrow').value || ''
             };
 
@@ -447,6 +481,7 @@
         async function clearData() {
             if (!confirm('确定要清空所有数据吗？（云端数据也会被清空）')) return;
             document.querySelectorAll('#detailTable input').forEach(input => input.value = '');
+            calculateAbsence();
             calculateRates();
             calculateSummary();
             const date = document.getElementById('datePicker').value;
@@ -503,6 +538,7 @@
         // 输入框事件：记录正在编辑的行，延迟保存
         document.querySelectorAll('#detailTable input').forEach(input => {
             input.addEventListener('input', () => {
+                calculateAbsence();
                 calculateRates();
                 calculateSummary();
             });
@@ -512,6 +548,7 @@
         document.getElementById('datePicker').addEventListener('change', () => {
             document.getElementById('syncDate').textContent = '日期：' + document.getElementById('datePicker').value;
             document.querySelectorAll('#detailTable input').forEach(input => input.value = '');
+            calculateAbsence();
             calculateRates();
             calculateSummary();
             fetchData();
@@ -540,22 +577,27 @@
 
         // 导出 CSV
         function exportCSV() {
-            let csv = '运力,商圈,队长,在队人员,排班人数,出勤人数,优质已达成,优质预估达成,明日排班,明日排班率\n';
+            const esc = v => {
+                v = (v === undefined || v === null) ? '' : String(v);
+                return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+            };
+            let csv = '运力,商圈,队长,在队人员,排班人数,出勤人数,未出勤人数,未出勤原因,优质预估达成,有效排班达成,明日排班,明日排班率\n';
             document.querySelectorAll('#detailTable tbody tr[data-group]').forEach(row => {
                 const tds = row.querySelectorAll('td');
-                csv += tds[0].textContent + ',' + tds[1].textContent + ',' + tds[2].textContent + ',';
-                csv += tds[3].querySelector('input').value + ',';
-                csv += tds[4].querySelector('input').value + ',';
-                csv += tds[5].querySelector('input').value + ',';
-                csv += tds[6].querySelector('input').value + ',';
-                csv += tds[7].querySelector('input').value + ',';
-                csv += tds[8].querySelector('input').value + ',';
-                csv += (tds[9].textContent || '').trim() + '\n';
+                const val = sel => row.querySelector(sel).value || '';
+                csv += [
+                    tds[0].textContent, tds[1].textContent, tds[2].textContent,
+                    val('.col-in-team'), val('.col-schedule'), val('.col-attendance'),
+                    row.querySelector('.col-absence').textContent,
+                    val('.col-absence-reason'), val('.col-quality-forecast'),
+                    val('.col-effective-schedule'), val('.col-tomorrow'),
+                    (row.querySelector('.col-rate').textContent || '').trim()
+                ].map(esc).join(',') + '\n';
             });
-            csv += '\n运力线,在队人员,排班人数,出勤人数,优质已达成,优质预估达成,明日排班,明日排班率\n';
+            csv += '\n运力线,在队人员,排班人数,出勤人数,未出勤人数,优质预估达成,有效排班达成,明日排班,明日排班率\n';
             document.querySelectorAll('#summaryTable tbody tr').forEach(row => {
                 const tds = row.querySelectorAll('td');
-                csv += Array.from(tds).map(td => td.textContent.trim()).join(',') + '\n';
+                csv += Array.from(tds).map(td => esc(td.textContent.trim())).join(',') + '\n';
             });
             const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
             const link = document.createElement('a');
@@ -566,20 +608,23 @@
 
         // 导出 Excel
         function exportExcel() {
-            let html = '<table border="1"><tr><th>运力</th><th>商圈</th><th>队长</th><th>在队人员</th><th>排班人数</th><th>出勤人数</th><th>优质已达成</th><th>优质预估达成</th><th>明日排班</th><th>明日排班率</th></tr>';
+            let html = '<table border="1"><tr><th>运力</th><th>商圈</th><th>队长</th><th>在队人员</th><th>排班人数</th><th>出勤人数</th><th>未出勤人数</th><th>未出勤原因</th><th>优质预估达成</th><th>有效排班达成</th><th>明日排班</th><th>明日排班率</th></tr>';
             document.querySelectorAll('#detailTable tbody tr[data-group]').forEach(row => {
                 const tds = row.querySelectorAll('td');
+                const val = sel => row.querySelector(sel).value || '';
                 html += '<tr><td>' + tds[0].textContent + '</td><td>' + tds[1].textContent + '</td><td>' + tds[2].textContent + '</td>';
-                html += '<td>' + (tds[3].querySelector('input').value || '') + '</td>';
-                html += '<td>' + (tds[4].querySelector('input').value || '') + '</td>';
-                html += '<td>' + (tds[5].querySelector('input').value || '') + '</td>';
-                html += '<td>' + (tds[6].querySelector('input').value || '') + '</td>';
-                html += '<td>' + (tds[7].querySelector('input').value || '') + '</td>';
-                html += '<td>' + (tds[8].querySelector('input').value || '') + '</td>';
-                html += '<td>' + (tds[9].textContent || '').trim() + '</td></tr>';
+                html += '<td>' + val('.col-in-team') + '</td>';
+                html += '<td>' + val('.col-schedule') + '</td>';
+                html += '<td>' + val('.col-attendance') + '</td>';
+                html += '<td>' + row.querySelector('.col-absence').textContent + '</td>';
+                html += '<td>' + val('.col-absence-reason') + '</td>';
+                html += '<td>' + val('.col-quality-forecast') + '</td>';
+                html += '<td>' + val('.col-effective-schedule') + '</td>';
+                html += '<td>' + val('.col-tomorrow') + '</td>';
+                html += '<td>' + (row.querySelector('.col-rate').textContent || '').trim() + '</td></tr>';
             });
-            html += '<tr><td colspan="10"></td></tr>';
-            html += '<tr><th>运力线</th><th>在队人员</th><th>排班人数</th><th>出勤人数</th><th>优质已达成</th><th>优质预估达成</th><th>明日排班</th><th>明日排班率</th></tr>';
+            html += '<tr><td colspan="12"></td></tr>';
+            html += '<tr><th>运力线</th><th>在队人员</th><th>排班人数</th><th>出勤人数</th><th>未出勤人数</th><th>优质预估达成</th><th>有效排班达成</th><th>明日排班</th><th>明日排班率</th></tr>';
             document.querySelectorAll('#summaryTable tbody tr').forEach(row => {
                 const tds = row.querySelectorAll('td');
                 html += '<tr>' + Array.from(tds).map(td => '<td>' + td.textContent.trim() + '</td>').join('') + '</tr>';
