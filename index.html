@@ -34,6 +34,14 @@
         th { background: #4472c4; color: #fff; padding: 10px 8px; text-align: center; font-weight: 500; border: 1px solid #4472c4; white-space: nowrap; }
         td { padding: 8px 6px; border: 1px solid #d9d9d9; text-align: center; }
         td:nth-child(-n+3) { white-space: nowrap; }
+        tr.example-row td { background: #fdecea !important; color: #c0392b; border-color: #e6a5a0; }
+        tr.example-row:hover td { background: #fdecea !important; }
+        tr.example-row input:disabled { color: #c0392b; -webkit-text-fill-color: #c0392b; opacity: 1; }
+        tr.example-row input::placeholder { color: #c0392b; opacity: 0.75; }
+        .example-tag {
+            display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 8px;
+            font-size: 11px; font-weight: 600; color: #fff; background: #c0392b; vertical-align: middle;
+        }
         tr:nth-child(even) { background: #f8f9fa; }
         tr:hover { background: #eef2ff; }
         input[type="number"] {
@@ -149,6 +157,21 @@
                     </tr>
                 </thead>
                 <tbody id="detailBody">
+                    <tr class="example-row">
+                        <td>蜂优<span class="example-tag">示例</span></td>
+                        <td>三区商圈</td>
+                        <td>—</td>
+                        <td><input type="number" placeholder="XX" disabled></td>
+                        <td><input type="number" placeholder="XX" disabled></td>
+                        <td><input type="number" placeholder="XX" disabled></td>
+                        <td><span class="col-absence">XX</span></td>
+                        <td><input type="text" class="col-absence-reason" value="张三弃跑" disabled></td>
+                        <td><input type="number" placeholder="XX" disabled></td>
+                        <td><input type="number" placeholder="XX" disabled></td>
+                        <td><input type="number" placeholder="XX" disabled></td>
+                        <td><span class="col-rate">-</span></td>
+                        <td>—</td>
+                    </tr>
                     <tr data-group="蜂跑" data-captain="何芳" data-district="嘉陵"><td>蜂跑</td><td>嘉陵</td><td>何芳</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><span class="col-absence">0</span></td><td><input type="text" class="col-absence-reason" disabled></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-effective-schedule"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
                     <tr data-group="蜂跑" data-captain="李沅江" data-district="1227"><td>蜂跑</td><td>1227</td><td>李沅江</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><span class="col-absence">0</span></td><td><input type="text" class="col-absence-reason" disabled></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-effective-schedule"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
                     <tr data-group="蜂跑" data-captain="马成" data-district="金鱼岭"><td>蜂跑</td><td>金鱼岭</td><td>马成</td><td><input type="number" class="col-in-team"></td><td><input type="number" class="col-schedule"></td><td><input type="number" class="col-attendance"></td><td><span class="col-absence">0</span></td><td><input type="text" class="col-absence-reason" disabled></td><td><input type="number" class="col-quality-forecast"></td><td><input type="number" class="col-effective-schedule"></td><td><input type="number" class="col-tomorrow"></td><td><span class="col-rate">-</span></td><td><button class="btn-row-save" onclick="saveSingleRow(this)">💾 保存</button> <span class="row-status"></span></td></tr>
@@ -480,7 +503,7 @@
         // 清空数据（云端+本地）
         async function clearData() {
             if (!confirm('确定要清空所有数据吗？（云端数据也会被清空）')) return;
-            document.querySelectorAll('#detailTable input').forEach(input => input.value = '');
+            document.querySelectorAll('#detailTable tbody tr[data-group] input').forEach(input => input.value = '');
             calculateAbsence();
             calculateRates();
             calculateSummary();
@@ -536,7 +559,7 @@
         }
 
         // 输入框事件：记录正在编辑的行，延迟保存
-        document.querySelectorAll('#detailTable input').forEach(input => {
+        document.querySelectorAll('#detailTable tbody tr[data-group] input').forEach(input => {
             input.addEventListener('input', () => {
                 calculateAbsence();
                 calculateRates();
@@ -547,7 +570,7 @@
         // 日期切换
         document.getElementById('datePicker').addEventListener('change', () => {
             document.getElementById('syncDate').textContent = '日期：' + document.getElementById('datePicker').value;
-            document.querySelectorAll('#detailTable input').forEach(input => input.value = '');
+            document.querySelectorAll('#detailTable tbody tr[data-group] input').forEach(input => input.value = '');
             calculateAbsence();
             calculateRates();
             calculateSummary();
